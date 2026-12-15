@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAGATHI PORTFOLIO — Pragathi Raj | Full-Stack & AI Developer</title>
+
+  <!-- Google Fonts: Oswald & Anton (Condensed Display), Playfair Display (Editorial Serif), Inter (Body), JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,500;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#C4BCB3',
+            paper: '#CDC6BE',
+            ink: '#1D1D1B',
+            terracotta: '#C84B31',
+          },
+          fontFamily: {
+            display: ['Oswald', 'Anton', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            marquee: 'marquee 24s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-parchment: #C4BCB3;
+      --bg-paper: #CDC6BE;
+      --ink-dark: #1D1D1B;
+      --accent-terracotta: #C84B31;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-parchment);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle Newsprint Paper Grain Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 80;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Marquee Pause on Hover */
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    /* Project Card SVG Hover Scale */
+    .project-card:hover .project-wireframe {
+      transform: scale(1.03);
+    }
+    .project-wireframe {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #C4BCB3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1D1D1B;
+      border-radius: 4px;
+    }
+
+    /* =========================================================
+       DEDICATED @MEDIA PRINT STYLES — PRINTS ONLY THE CLEAN 1-PAGE ATS RESUME
+    ========================================================== */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #resume-modal,
+      #resume-print-sheet,
+      #resume-print-sheet * {
+        visibility: visible !important;
+      }
+      #resume-modal {
+        position: static !important;
+        inset: 0 !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #resume-modal-toolbar,
+      .paper-grain {
+        display: none !important;
+      }
+      #resume-print-sheet {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0.4in 0.5in !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-body selection:bg-ink selection:text-parchment relative">
+
+  <!-- Subtle Newsprint Paper Grain Texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Toast Notification Banner for Clipboard Copy -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-[100] bg-ink text-parchment border border-parchment/30 px-4 py-3 rounded shadow-xl font-mono text-xs uppercase tracking-wider hidden items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- =========================================================
+       TOP NAVIGATION MASTHEAD BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-xs border-b border-ink">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Left: City & Country -->
+      <div class="font-mono text-xs sm:text-sm tracking-tight text-ink flex items-center gap-2 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
+        <span>KOCHI, KERALA — IN</span>
+      </div>
+
+      <!-- Center: PRAGATHI PORTFOLIO -->
+      <a
+        href="#hero"
+        class="font-serif font-black text-base sm:text-2xl tracking-tight uppercase text-ink hover:text-terracotta transition-colors text-center truncate"
+      >
+        PRAGATHI PORTFOLIO
+      </a>
+
+      <!-- Right: Prominent RESUME ↗ Button + INDEX Trigger -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="openResumeModal()"
+          class="px-3 sm:px-4 py-1.5 rounded border border-ink bg-paper text-ink hover:bg-terracotta hover:text-paper hover:border-terracotta font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          RESUME ↗
+        </button>
+
+        <button
+          type="button"
+          onclick="openIndexDrawer()"
+          aria-label="Open Fullscreen Navigation Index"
+          class="px-3 sm:px-4 py-1.5 rounded border border-ink bg-ink text-parchment hover:bg-terracotta hover:border-terracotta font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <span>INDEX</span>
+          <span class="hidden sm:inline-flex flex-col gap-1 w-3.5">
+            <span class="block w-full h-[1.5px] bg-current"></span>
+            <span class="block w-full h-[1.5px] bg-current"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1380px] mx-auto">
+
+    <!-- =========================================================
+         SECTION 1 — HERO & IDENTITY FIRST
+    ========================================================== -->
+    <section id="hero" aria-label="Pragathi Raj Identity and Headline" class="px-4 sm:px-8 pt-7 sm:pt-10 pb-8 sm:pb-12 border-b border-ink">
+
+      <!-- Framed Broadsheet Identity Card (Double Hairline Border on #CDC6BE Paper) -->
+      <div class="border border-ink p-1.5 sm:p-2 bg-paper rounded-sm mb-8 sm:mb-10">
+        <div class="border border-ink p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+
+          <!-- Left + Center Group: Circular Portrait Frame + Identity Details -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+            <!-- 116px Circular Portrait Frame with Pragathi's Photo -->
+            <div class="relative w-[116px] h-[116px] rounded-full border-2 border-ink overflow-hidden bg-ink shrink-0 shadow-sm">
+              <img
+                src="data:image/jpeg;base64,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"
+                alt="Pragathi Raj portrait"
+                class="w-full h-full object-cover scale-[1.06]"
+              />
+            </div>
+
+            <!-- Editorial Identity Info -->
+            <div>
+              <div class="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-terracotta mb-1.5">
+                PR • EST. 2026 • KOCHI
+              </div>
+              <h1 class="font-serif font-black text-3xl sm:text-5xl text-ink leading-tight tracking-tight">
+                Pragathi Raj
+              </h1>
+              <p class="font-body text-sm sm:text-base text-ink/90 mt-1">
+                BCA Graduate • Amrita Vishwa Vidyapeetham, Kochi Campus
+              </p>
+              <p class="font-mono text-xs text-ink/80 mt-2">
+                +91 8590075571 • pragathijacky@gmail.com
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Vertical Stack of Crisp Editorial Action Buttons -->
+          <div class="flex flex-row md:flex-col flex-wrap gap-2.5 w-full md:w-48 shrink-0">
+            <button
+              type="button"
+              onclick="openResumeModal()"
+              class="flex-1 md:flex-none px-4 py-2.5 rounded-sm border border-ink bg-ink text-paper hover:bg-terracotta hover:border-terracotta font-mono text-xs font-bold uppercase tracking-wider text-center transition-colors cursor-pointer"
+            >
+              VIEW RESUME ↗
+            </button>
+            <a
+              href="https://github.com/pragathiraj7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 md:flex-none px-4 py-2.5 rounded-sm border border-ink bg-paper text-ink hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider text-center transition-colors"
+            >
+              GITHUB ↗
+            </a>
+            <a
+              href="https://linkedin.com/in/pragathiraj"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 md:flex-none px-4 py-2.5 rounded-sm border border-ink bg-paper text-ink hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider text-center transition-colors"
+            >
+              LINKEDIN ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Giant Stacked Condensed Display Headline Separated by Thin Horizontal Rules -->
+      <div class="select-none">
+        <!-- Line 1: FULL-STACK on left, solid dark circle dot on right -->
+        <div class="flex items-center justify-between border-b border-ink/40 pb-2 sm:pb-3 mb-2 sm:mb-3">
+          <div class="font-display text-[3.4rem] sm:text-[5.5rem] lg:text-[7.25rem] leading-[0.88] uppercase tracking-tight text-ink">
+            FULL-STACK
+          </div>
+          <span class="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-ink inline-block mr-2 sm:mr-10 shrink-0" aria-hidden="true"></span>
+        </div>
+
+        <!-- Line 2: MERN DEVELOPER -->
+        <div class="border-b border-ink/40 pb-2 sm:pb-3 mb-2 sm:mb-3">
+          <div class="font-display text-[3.4rem] sm:text-[5.5rem] lg:text-[7.25rem] leading-[0.88] uppercase tracking-tight text-ink">
+            MERN DEVELOPER
+          </div>
+        </div>
+
+        <!-- Line 3: AI & IOT BUILDER -->
+        <div class="border-b border-ink/40 pb-2 sm:pb-3 mb-2 sm:mb-3">
+          <div class="font-display text-[3.4rem] sm:text-[5.5rem] lg:text-[7.25rem] leading-[0.88] uppercase tracking-tight text-ink">
+            AI &amp; IOT BUILDER
+          </div>
+        </div>
+
+        <!-- Line 4: BASED IN KOCHI, IN. in Terracotta -->
+        <div class="border-b border-ink pb-3 sm:pb-4">
+          <div class="font-display text-[3.4rem] sm:text-[5.5rem] lg:text-[7.25rem] leading-[0.88] uppercase tracking-tight text-terracotta">
+            BASED IN KOCHI, IN.
+          </div>
+        </div>
+      </div>
+
+      <!-- Concise Editorial Intro Strip Below Headline -->
+      <div class="pt-5 sm:pt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <p class="font-body text-base sm:text-lg leading-relaxed text-ink max-w-4xl">
+          BCA graduate with hands-on experience in full-stack web development and AI-based systems. Proficient in Python, MERN Stack, and data-driven problem solving, delivering end-to-end web and IoT solutions.
+        </p>
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#projects"
+            class="px-4 py-2 rounded-sm border border-ink bg-paper hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+          >
+            EXPLORE PROJECTS ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 — PROJECTS AFTER HERO
+    ========================================================== -->
+    <section id="projects" aria-label="Selected Works and Projects" class="border-b border-ink">
+
+      <!-- Broadsheet Section Header -->
+      <div class="px-4 sm:px-8 py-6 sm:py-8 border-b border-ink flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-terracotta block mb-1">
+            FEATURED PROJECTS (2025 — 2026)
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl uppercase leading-[0.9] tracking-tight text-ink">
+            SELECTED WORKS
+          </h2>
+        </div>
+        <div class="font-mono text-xs uppercase tracking-wider text-ink/75 border-t sm:border-t-0 pt-2 sm:pt-0 border-ink/30">
+          CLICK ANY EDITION TO INSPECT FULL CASE STUDY
+        </div>
+      </div>
+
+      <!-- Two Large Side-by-Side Interactive Broadsheet Project Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- Project 1: MAXMART -->
+        <article
+          onclick="openCaseStudyModal('maxmart')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter') openCaseStudyModal('maxmart')"
+          class="project-card p-6 sm:p-9 border-b lg:border-b-0 lg:border-r border-ink cursor-pointer flex flex-col justify-between hover:bg-paper/70 transition-colors group"
+        >
+          <div>
+            <!-- Top Badge & Year Row -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-terracotta text-paper font-mono text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-sm">
+                2026 · NEW
+              </span>
+              <span class="font-mono text-xs uppercase tracking-widest text-ink/70">
+                EDITION 01
+              </span>
+            </div>
+
+            <!-- Minimalist Architectural SVG Wireframe Graphic on Aged Paper -->
+            <div class="w-full h-48 sm:h-56 border border-ink bg-paper rounded-sm p-4 mb-6 overflow-hidden flex items-center justify-center relative">
+              <svg class="project-wireframe w-full h-full" viewBox="0 0 420 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Architectural Blueprint Grid -->
+                <line x1="0" y1="38" x2="420" y2="38" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="3 3"/>
+                <line x1="0" y1="95" x2="420" y2="95" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="3 3"/>
+                <line x1="0" y1="152" x2="420" y2="152" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="3 3"/>
+                <line x1="105" y1="0" x2="105" y2="190" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="3 3"/>
+                <line x1="210" y1="0" x2="210" y2="190" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="3 3"/>
+                <line x1="315" y1="0" x2="315" y2="190" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="3 3"/>
+
+                <!-- E-Commerce Storefront Wireframe -->
+                <rect x="28" y="20" width="224" height="150" rx="3" fill="#D5CEC4" stroke="#1C1C1A" stroke-width="2"/>
+                <line x1="28" y1="42" x2="252" y2="42" stroke="#1C1C1A" stroke-width="1.5"/>
+                <circle cx="42" cy="31" r="3.5" fill="#C84B31"/>
+                <circle cx="54" cy="31" r="3.5" fill="#1C1C1A"/>
+                <circle cx="66" cy="31" r="3.5" fill="#1C1C1A"/>
+                <text x="148" y="34" text-anchor="middle" fill="#1C1C1A" font-family="Space Mono, monospace" font-size="8" font-weight="700">MAXMART.STORE</text>
+
+                <!-- Catalog Cards -->
+                <rect x="42" y="54" width="58" height="48" rx="2" fill="#1C1C1A"/>
+                <rect x="110" y="54" width="58" height="48" rx="2" fill="#DFD9D0" stroke="#1C1C1A" stroke-width="1.5"/>
+                <rect x="178" y="54" width="58" height="48" rx="2" fill="#DFD9D0" stroke="#1C1C1A" stroke-width="1.5"/>
+
+                <!-- Cart & Checkout Action Wireframe -->
+                <line x1="42" y1="116" x2="160" y2="116" stroke="#1C1C1A" stroke-width="2"/>
+                <line x1="42" y1="128" x2="128" y2="128" stroke="#1C1C1A" stroke-width="1.5"/>
+                <rect x="42" y="140" width="76" height="16" rx="2" fill="#C84B31"/>
+                <text x="80" y="151" text-anchor="middle" fill="#DFD9D0" font-family="Space Mono, monospace" font-size="8" font-weight="700">CHECKOUT</text>
+
+                <!-- Backend API & MongoDB Nodes -->
+                <line x1="252" y1="68" x2="292" y2="68" stroke="#1C1C1A" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <rect x="292" y="42" width="100" height="46" rx="3" fill="#1C1C1A"/>
+                <text x="342" y="62" text-anchor="middle" fill="#DFD9D0" font-family="Space Mono, monospace" font-size="9" font-weight="700">NODE + EXPRESS</text>
+                <text x="342" y="76" text-anchor="middle" fill="#C84B31" font-family="Space Mono, monospace" font-size="8" font-weight="700">REST API AUTH</text>
+
+                <line x1="342" y1="88" x2="342" y2="112" stroke="#1C1C1A" stroke-width="1.5"/>
+                <rect x="292" y="112" width="100" height="46" rx="3" fill="#DFD9D0" stroke="#1C1C1A" stroke-width="2"/>
+                <text x="342" y="133" text-anchor="middle" fill="#1C1C1A" font-family="Space Mono, monospace" font-size="9" font-weight="700">MONGODB</text>
+                <text x="342" y="146" text-anchor="middle" fill="#1C1C1A" font-family="Space Mono, monospace" font-size="7">PRODUCTS &amp; ORDERS</text>
+              </svg>
+            </div>
+
+            <!-- Project Title & Subtitle -->
+            <h3 class="font-display text-4xl sm:text-5xl uppercase tracking-tight text-ink mb-1">
+              MAXMART
+            </h3>
+            <p class="font-serif italic text-base sm:text-lg text-terracotta font-semibold mb-3">
+              Full-Stack E-Commerce Web Application
+            </p>
+
+            <!-- Description -->
+            <p class="font-body text-sm sm:text-base leading-relaxed text-ink/90 mb-5">
+              End-to-end e-commerce platform featuring product browsing, cart management, and order placement. Built with secure user authentication, a responsive React.js storefront and product management module, and MongoDB database persistence.
+            </p>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">React.js</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Node.js</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Express.js</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">MongoDB</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">JavaScript</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">HTML</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">CSS</span>
+            </div>
+          </div>
+
+          <!-- Trigger Footer -->
+          <div class="pt-4 border-t border-ink/30 flex items-center justify-between font-mono text-xs font-bold uppercase tracking-wider group-hover:text-terracotta transition-colors">
+            <span>INSPECT CASE STUDY →</span>
+            <span>MERN STACK</span>
+          </div>
+        </article>
+
+        <!-- Project 2: AI SMART WATERING -->
+        <article
+          onclick="openCaseStudyModal('smart-watering')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter') openCaseStudyModal('smart-watering')"
+          class="project-card p-6 sm:p-9 cursor-pointer flex flex-col justify-between hover:bg-paper/70 transition-colors group"
+        >
+          <div>
+            <!-- Top Badge & Year Row -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-ink text-paper font-mono text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-sm">
+                2025 · IOT + AI
+              </span>
+              <span class="font-mono text-xs uppercase tracking-widest text-ink/70">
+                EDITION 02
+              </span>
+            </div>
+
+            <!-- Minimalist Sensor-Telemetry SVG Wireframe Graphic on Aged Paper -->
+            <div class="w-full h-48 sm:h-56 border border-ink bg-paper rounded-sm p-4 mb-6 overflow-hidden flex items-center justify-center relative">
+              <svg class="project-wireframe w-full h-full" viewBox="0 0 420 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Telemetry Axis Lines -->
+                <line x1="0" y1="95" x2="420" y2="95" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="4 4"/>
+                <line x1="210" y1="0" x2="210" y2="190" stroke="#1C1C1A" stroke-opacity="0.14" stroke-dasharray="4 4"/>
+
+                <!-- Soil Moisture Sensor Probe -->
+                <rect x="34" y="34" width="46" height="104" rx="3" fill="#1C1C1A"/>
+                <rect x="48" y="138" width="6" height="26" fill="#1C1C1A"/>
+                <rect x="60" y="138" width="6" height="26" fill="#1C1C1A"/>
+                <circle cx="57" cy="54" r="6" fill="#C84B31"/>
+                <text x="57" y="96" text-anchor="middle" fill="#DFD9D0" font-family="Space Mono, monospace" font-size="8" font-weight="700" transform="rotate(-90 57 96)">SOIL PROBE</text>
+
+                <!-- Telemetry Wave Arcs -->
+                <path d="M94 64C106 76 106 104 94 116" stroke="#1C1C1A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M106 52C124 70 124 110 106 128" stroke="#C84B31" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Python AI Optimization Engine Box -->
+                <rect x="142" y="36" width="136" height="108" rx="3" fill="#D5CEC4" stroke="#1C1C1A" stroke-width="2"/>
+                <text x="210" y="62" text-anchor="middle" fill="#1C1C1A" font-family="Anton, sans-serif" font-size="18" letter-spacing="1">AI DECISION CORE</text>
+                <text x="210" y="79" text-anchor="middle" fill="#C84B31" font-family="Space Mono, monospace" font-size="8" font-weight="700">PYTHON TELEMETRY</text>
+
+                <!-- Live Moisture Waveform inside Core -->
+                <polyline points="156,116 174,104 190,118 210,92 228,110 246,96 264,108" fill="none" stroke="#1C1C1A" stroke-width="2"/>
+                <line x1="156" y1="126" x2="264" y2="126" stroke="#1C1C1A" stroke-width="1"/>
+
+                <!-- Automated Control Flow to Irrigation Valve -->
+                <line x1="278" y1="90" x2="314" y2="90" stroke="#1C1C1A" stroke-width="2"/>
+                <polygon points="314,84 325,90 314,96" fill="#1C1C1A"/>
+
+                <!-- Automated Valve Node -->
+                <circle cx="360" cy="90" r="32" fill="#DFD9D0" stroke="#1C1C1A" stroke-width="2"/>
+                <path d="M360 69C360 69 348 85 348 93C348 99.6 353.4 105 360 105C366.6 105 372 99.6 372 93C372 85 360 69 360 69Z" fill="#C84B31"/>
+                <text x="360" y="138" text-anchor="middle" fill="#1C1C1A" font-family="Space Mono, monospace" font-size="8" font-weight="700">AUTO VALVE</text>
+              </svg>
+            </div>
+
+            <!-- Project Title & Subtitle -->
+            <h3 class="font-display text-4xl sm:text-5xl uppercase tracking-tight text-ink mb-1">
+              AI SMART WATERING
+            </h3>
+            <p class="font-serif italic text-base sm:text-lg text-terracotta font-semibold mb-3">
+              AI-Based Smart Irrigation System
+            </p>
+
+            <!-- Description -->
+            <p class="font-body text-sm sm:text-base leading-relaxed text-ink/90 mb-5">
+              Intelligent irrigation system automating watering via real-time soil moisture monitoring. Applies Python AI-based logic to sensor telemetry to optimize water usage, minimize wastage, and execute automated control.
+            </p>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Python</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">IoT Sensors</span>
+              <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Soil Moisture Sensors</span>
+            </div>
+          </div>
+
+          <!-- Trigger Footer -->
+          <div class="pt-4 border-t border-ink/30 flex items-center justify-between font-mono text-xs font-bold uppercase tracking-wider group-hover:text-terracotta transition-colors">
+            <span>INSPECT CASE STUDY →</span>
+            <span>PYTHON &amp; IOT</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 — TECHNICAL SKILLS & COMPETENCIES
+    ========================================================== -->
+    <section id="skills" aria-label="Technical Arsenal and Competencies" class="border-b border-ink">
+
+      <!-- Broadsheet Section Header + Interactive Filter Pills -->
+      <div class="px-4 sm:px-8 py-6 sm:py-8 border-b border-ink flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-terracotta block mb-1">
+            CAPABILITIES &amp; CORE STACK
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl uppercase leading-[0.9] tracking-tight text-ink">
+            TECHNICAL ARSENAL
+          </h2>
+        </div>
+
+        <!-- Interactive Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Technical Skills">
+          <button
+            type="button"
+            onclick="filterArsenal('all', this)"
+            class="arsenal-pill px-3.5 py-1.5 rounded-sm border border-ink bg-ink text-paper font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            ALL
+          </button>
+          <button
+            type="button"
+            onclick="filterArsenal('languages', this)"
+            class="arsenal-pill px-3.5 py-1.5 rounded-sm border border-ink bg-paper text-ink hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            LANGUAGES
+          </button>
+          <button
+            type="button"
+            onclick="filterArsenal('web', this)"
+            class="arsenal-pill px-3.5 py-1.5 rounded-sm border border-ink bg-paper text-ink hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            WEB TECH
+          </button>
+          <button
+            type="button"
+            onclick="filterArsenal('databases', this)"
+            class="arsenal-pill px-3.5 py-1.5 rounded-sm border border-ink bg-paper text-ink hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            DATABASES
+          </button>
+          <button
+            type="button"
+            onclick="filterArsenal('concepts', this)"
+            class="arsenal-pill px-3.5 py-1.5 rounded-sm border border-ink bg-paper text-ink hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            CONCEPTS &amp; SOFT SKILLS
+          </button>
+        </div>
+      </div>
+
+      <!-- Broadsheet Skills Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5">
+
+        <!-- Column 1: Languages -->
+        <div data-arsenal-cat="languages" class="arsenal-col p-6 border-b md:border-r border-ink lg:border-b-0">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta mb-2">01 · LANGUAGES</div>
+          <h3 class="font-display text-2xl uppercase tracking-tight mb-4">Programming</h3>
+          <ul class="space-y-2 font-mono text-xs sm:text-sm">
+            <li class="py-1.5 border-b border-ink/20 font-bold">Python</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">Java</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">C</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">JavaScript</li>
+            <li class="py-1.5 font-bold">SQL</li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Web Technologies -->
+        <div data-arsenal-cat="web" class="arsenal-col p-6 border-b lg:border-r border-ink lg:border-b-0">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta mb-2">02 · WEB TECH</div>
+          <h3 class="font-display text-2xl uppercase tracking-tight mb-4">Full-Stack Web</h3>
+          <ul class="space-y-2 font-mono text-xs sm:text-sm">
+            <li class="py-1.5 border-b border-ink/20 font-bold">HTML</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">CSS</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">React.js</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">Node.js</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">Express.js</li>
+            <li class="py-1.5 font-bold">REST APIs</li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Databases -->
+        <div data-arsenal-cat="databases" class="arsenal-col p-6 border-b md:border-r border-ink lg:border-b-0">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta mb-2">03 · DATABASES</div>
+          <h3 class="font-display text-2xl uppercase tracking-tight mb-4">Data Storage</h3>
+          <ul class="space-y-2 font-mono text-xs sm:text-sm mb-4">
+            <li class="py-1.5 border-b border-ink/20 font-bold">MySQL</li>
+            <li class="py-1.5 font-bold">MongoDB</li>
+          </ul>
+          <p class="font-body text-xs leading-relaxed text-ink/80 bg-paper p-3 border border-ink/40 rounded-sm">
+            Relational schema design and NoSQL document collections for scalable web apps.
+          </p>
+        </div>
+
+        <!-- Column 4: Concepts -->
+        <div data-arsenal-cat="concepts" class="arsenal-col p-6 border-b md:border-b-0 lg:border-r border-ink">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta mb-2">04 · CONCEPTS</div>
+          <h3 class="font-display text-2xl uppercase tracking-tight mb-4">Architecture</h3>
+          <ul class="space-y-2 font-mono text-xs sm:text-sm">
+            <li class="py-1.5 border-b border-ink/20 font-bold">OOP</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">DBMS</li>
+            <li class="py-1.5 border-b border-ink/20 font-bold">Full-Stack Development</li>
+            <li class="py-1.5 font-bold">IoT</li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Interpersonal Skills -->
+        <div data-arsenal-cat="concepts" class="arsenal-col p-6 md:col-span-2 lg:col-span-1">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta mb-2">05 · SOFT SKILLS</div>
+          <h3 class="font-display text-2xl uppercase tracking-tight mb-4">Interpersonal</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Team Collaboration</span>
+            <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Communication</span>
+            <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Active Listening</span>
+            <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Fast Learner</span>
+            <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Adaptability</span>
+            <span class="px-2.5 py-1 border border-ink bg-paper font-mono text-[11px] font-bold">Attention to Detail</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 — EDUCATION & CERTIFICATIONS (TWO-COLUMN BROADSHEET)
+    ========================================================== -->
+    <section id="credentials" aria-label="Academic Record and Credentials" class="border-b border-ink">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Column: ACADEMIC RECORD -->
+        <div id="education" class="lg:col-span-6 p-6 sm:p-9 border-b lg:border-b-0 lg:border-r border-ink">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-terracotta block mb-1">
+            CHRONOLOGICAL HISTORY
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl uppercase leading-[0.9] tracking-tight text-ink mb-7">
+            ACADEMIC RECORD
+          </h2>
+
+          <div class="divide-y divide-ink/30 border-t border-b border-ink">
+            <!-- BCA -->
+            <article class="py-5">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <h3 class="font-serif font-bold text-xl sm:text-2xl text-ink">
+                  Bachelor of Computer Applications (BCA)
+                </h3>
+                <span class="font-mono text-xs font-bold bg-ink text-paper px-2.5 py-0.5 rounded-sm w-fit shrink-0">
+                  2023 – 2026
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-body text-sm sm:text-base">
+                <span class="italic">Amrita Vishwa Vidyapeetham, Kochi Campus</span>
+                <span class="font-mono text-xs font-bold text-terracotta">CGPA: 7.5</span>
+              </div>
+            </article>
+
+            <!-- Class XII -->
+            <article class="py-5">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <h3 class="font-serif font-bold text-xl sm:text-2xl text-ink">
+                  Higher Secondary Education (Class XII)
+                </h3>
+                <span class="font-mono text-xs font-bold border border-ink px-2.5 py-0.5 rounded-sm w-fit shrink-0">
+                  2021 – 2023
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-body text-sm sm:text-base">
+                <span class="italic">Chinmaya Vidyalaya, Vaduthala</span>
+                <span class="font-mono text-xs font-bold">88.6%</span>
+              </div>
+            </article>
+
+            <!-- Class X -->
+            <article class="py-5">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <h3 class="font-serif font-bold text-xl sm:text-2xl text-ink">
+                  Secondary School Education (Class X)
+                </h3>
+                <span class="font-mono text-xs font-bold border border-ink px-2.5 py-0.5 rounded-sm w-fit shrink-0">
+                  2021
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-body text-sm sm:text-base">
+                <span class="italic">Chinmaya Vidyalaya, Vaduthala</span>
+                <span class="font-mono text-xs font-bold">93%</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right Column: CREDENTIALS & LANGUAGES -->
+        <div id="certifications" class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-terracotta block mb-1">
+              VERIFIED CERTIFICATIONS
+            </span>
+            <h2 class="font-display text-5xl sm:text-6xl uppercase leading-[0.9] tracking-tight text-ink mb-7">
+              CREDENTIALS &amp; LANGUAGES
+            </h2>
+
+            <ul class="space-y-3 mb-8">
+              <li class="p-3.5 border border-ink bg-paper rounded-sm flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-serif font-bold text-base sm:text-lg leading-snug">
+                    AWS Solutions Architecture Job Simulation
+                  </div>
+                  <div class="font-mono text-xs text-ink/75 mt-0.5">Forage</div>
+                </div>
+                <span class="font-mono text-xs font-bold bg-ink text-paper px-2 py-0.5 rounded-sm shrink-0">2025</span>
+              </li>
+
+              <li class="p-3.5 border border-ink bg-paper rounded-sm flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-serif font-bold text-base sm:text-lg leading-snug">
+                    Cloud Computing
+                  </div>
+                  <div class="font-mono text-xs text-ink/75 mt-0.5">Jyesta Corporate Entity</div>
+                </div>
+                <span class="font-mono text-xs font-bold bg-ink text-paper px-2 py-0.5 rounded-sm shrink-0">2025</span>
+              </li>
+
+              <li class="p-3.5 border border-ink bg-paper rounded-sm flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-serif font-bold text-base sm:text-lg leading-snug">
+                    Database and SQL
+                  </div>
+                  <div class="font-mono text-xs text-ink/75 mt-0.5">Infosys Springboard</div>
+                </div>
+                <span class="font-mono text-xs font-bold border border-ink px-2 py-0.5 rounded-sm shrink-0">2024</span>
+              </li>
+
+              <li class="p-3.5 border border-ink bg-paper rounded-sm flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-serif font-bold text-base sm:text-lg leading-snug">
+                    Introduction to Python
+                  </div>
+                  <div class="font-mono text-xs text-ink/75 mt-0.5">Infosys Springboard</div>
+                </div>
+                <span class="font-mono text-xs font-bold border border-ink px-2 py-0.5 rounded-sm shrink-0">2024</span>
+              </li>
+
+              <li class="p-3.5 border border-ink bg-paper rounded-sm flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-serif font-bold text-base sm:text-lg leading-snug">
+                    Programming in C
+                  </div>
+                  <div class="font-mono text-xs text-ink/75 mt-0.5">Infosys Springboard</div>
+                </div>
+                <span class="font-mono text-xs font-bold border border-ink px-2 py-0.5 rounded-sm shrink-0">2024</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Languages Spoken Bar -->
+          <div class="border-t border-ink pt-5">
+            <div class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta mb-3">
+              LANGUAGES SPOKEN
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 bg-ink text-paper font-mono text-xs font-bold uppercase tracking-wider rounded-sm">English</span>
+              <span class="px-3.5 py-1.5 bg-ink text-paper font-mono text-xs font-bold uppercase tracking-wider rounded-sm">Hindi</span>
+              <span class="px-3.5 py-1.5 bg-ink text-paper font-mono text-xs font-bold uppercase tracking-wider rounded-sm">Konkani</span>
+              <span class="px-3.5 py-1.5 bg-ink text-paper font-mono text-xs font-bold uppercase tracking-wider rounded-sm">Malayalam</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INFINITE CONTACT TICKER MARQUEE
+    ========================================================== -->
+    <section id="contact" aria-label="Contact Marquee" class="marquee-wrapper border-b border-ink py-6 sm:py-8 overflow-hidden bg-parchment">
+      <div class="flex whitespace-nowrap animate-marquee">
+        <!-- Track 1 -->
+        <div class="flex items-center shrink-0">
+          <span class="font-display text-4xl sm:text-6xl uppercase tracking-tight mx-5">
+            LET'S CREATE SOMETHING TOGETHER —
+          </span>
+          <button
+            type="button"
+            onclick="triggerEmailAction()"
+            class="mx-3 px-6 py-2 rounded-sm bg-terracotta text-paper hover:bg-ink font-display text-3xl sm:text-4xl uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            EMAIL ME
+          </button>
+          <span class="font-display text-4xl sm:text-6xl uppercase tracking-tight mx-5">
+            LET'S CREATE SOMETHING TOGETHER —
+          </span>
+          <button
+            type="button"
+            onclick="triggerEmailAction()"
+            class="mx-3 px-6 py-2 rounded-sm bg-terracotta text-paper hover:bg-ink font-display text-3xl sm:text-4xl uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            EMAIL ME
+          </button>
+        </div>
+        <!-- Track 2 -->
+        <div class="flex items-center shrink-0" aria-hidden="true">
+          <span class="font-display text-4xl sm:text-6xl uppercase tracking-tight mx-5">
+            LET'S CREATE SOMETHING TOGETHER —
+          </span>
+          <button
+            type="button"
+            onclick="triggerEmailAction()"
+            class="mx-3 px-6 py-2 rounded-sm bg-terracotta text-paper hover:bg-ink font-display text-3xl sm:text-4xl uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            EMAIL ME
+          </button>
+          <span class="font-display text-4xl sm:text-6xl uppercase tracking-tight mx-5">
+            LET'S CREATE SOMETHING TOGETHER —
+          </span>
+          <button
+            type="button"
+            onclick="triggerEmailAction()"
+            class="mx-3 px-6 py-2 rounded-sm bg-terracotta text-paper hover:bg-ink font-display text-3xl sm:text-4xl uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            EMAIL ME
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BOTTOM BROADSHEET COLOPHON FOOTER
+    ========================================================== -->
+    <footer class="px-4 sm:px-8 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-xs">
+        <div class="font-bold uppercase tracking-wider">
+          PRAGATHI PORTFOLIO © 2026
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+          <a href="tel:+918590075571" class="hover:text-terracotta transition-colors">
+            +91 8590075571
+          </a>
+          <span aria-hidden="true">·</span>
+          <button type="button" onclick="triggerEmailAction()" class="hover:text-terracotta transition-colors underline underline-offset-4 cursor-pointer">
+            pragathijacky@gmail.com
+          </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" onclick="openResumeModal()" class="font-bold text-terracotta hover:underline underline-offset-4 cursor-pointer uppercase">
+            Resume
+          </button>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/pragathiraj7" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta transition-colors underline underline-offset-4">
+            GitHub
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="https://linkedin.com/in/pragathiraj" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta transition-colors underline underline-offset-4">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       OVERLAY 1: FULL-SCREEN BROADSHEET INDEX DRAWER
+  ========================================================== -->
+  <div
+    id="index-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Broadsheet Navigation Index"
+    class="fixed inset-0 z-50 bg-ink text-parchment hidden flex-col justify-between p-6 sm:p-10 overflow-y-auto"
+  >
+    <div class="max-w-[1380px] w-full mx-auto flex items-center justify-between pb-4 border-b border-parchment/25">
+      <span class="font-mono text-xs uppercase tracking-widest opacity-75">Kochi, IN — Directory</span>
+      <span class="font-serif font-bold text-lg sm:text-xl uppercase">PRAGATHI PORTFOLIO</span>
+      <button
+        type="button"
+        onclick="closeIndexDrawer()"
+        class="px-4 py-1.5 rounded-sm border border-parchment text-parchment hover:bg-terracotta hover:border-terracotta font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+      >
+        CLOSE ✕
+      </button>
+    </div>
+
+    <nav class="max-w-[1380px] w-full mx-auto my-auto py-8">
+      <ul class="divide-y divide-parchment/20 border-t border-b border-parchment/20">
+        <li>
+          <a href="#hero" onclick="closeIndexDrawer()" class="py-4 sm:py-5 flex items-baseline justify-between hover:text-terracotta transition-colors">
+            <span class="font-display text-4xl sm:text-7xl uppercase tracking-tight">01. Identity &amp; Hero</span>
+            <span class="font-mono text-xs sm:text-sm opacity-75">Pragathi Raj · Kochi →</span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" onclick="closeIndexDrawer()" class="py-4 sm:py-5 flex items-baseline justify-between hover:text-terracotta transition-colors">
+            <span class="font-display text-4xl sm:text-7xl uppercase tracking-tight">02. Selected Works</span>
+            <span class="font-mono text-xs sm:text-sm opacity-75">MaxMart &amp; AI Smart Watering →</span>
+          </a>
+        </li>
+        <li>
+          <a href="#skills" onclick="closeIndexDrawer()" class="py-4 sm:py-5 flex items-baseline justify-between hover:text-terracotta transition-colors">
+            <span class="font-display text-4xl sm:text-7xl uppercase tracking-tight">03. Technical Arsenal</span>
+            <span class="font-mono text-xs sm:text-sm opacity-75">Languages, Web, DB &amp; Concepts →</span>
+          </a>
+        </li>
+        <li>
+          <a href="#credentials" onclick="closeIndexDrawer()" class="py-4 sm:py-5 flex items-baseline justify-between hover:text-terracotta transition-colors">
+            <span class="font-display text-4xl sm:text-7xl uppercase tracking-tight">04. Education &amp; Credentials</span>
+            <span class="font-mono text-xs sm:text-sm opacity-75">BCA &amp; Certifications →</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" onclick="closeIndexDrawer(); openResumeModal();" class="w-full text-left py-4 sm:py-5 flex items-baseline justify-between text-terracotta hover:opacity-80 transition-opacity cursor-pointer">
+            <span class="font-display text-4xl sm:text-7xl uppercase tracking-tight">05. Open Full Resume ↗</span>
+            <span class="font-mono text-xs sm:text-sm">ATS Document &amp; PDF Print →</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="max-w-[1380px] w-full mx-auto pt-4 border-t border-parchment/25 flex flex-wrap items-center justify-between gap-4 font-mono text-xs opacity-80">
+      <span>PRAGATHI RAJ — FULL-STACK &amp; AI DEVELOPER</span>
+      <span>pragathijacky@gmail.com · +91 8590075571</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY 2: PROJECT CASE STUDY MODAL
+  ========================================================== -->
+  <div
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="case-study-title"
+    class="fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-6 overflow-y-auto"
+    onclick="if(event.target === this) closeCaseStudyModal()"
+  >
+    <div class="bg-paper text-ink border-2 border-ink rounded-sm max-w-4xl w-full my-auto shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-8 py-4 border-b border-ink bg-parchment flex items-center justify-between">
+        <span id="case-study-badge" class="bg-terracotta text-paper font-mono text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-sm">
+          EDITION 01 · 2026
+        </span>
+        <button
+          type="button"
+          onclick="closeCaseStudyModal()"
+          class="px-3.5 py-1.5 rounded-sm border border-ink bg-paper hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          CLOSE ✕
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-9">
+        <h2 id="case-study-title" class="font-display text-4xl sm:text-6xl uppercase leading-[0.92] tracking-tight text-ink mb-2">
+          Project Title
+        </h2>
+        <p id="case-study-subtitle" class="font-serif italic text-lg text-terracotta font-semibold mb-6">
+          Subtitle
+        </p>
+
+        <div class="mb-6 pb-6 border-b border-ink">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-ink/70 mb-2.5">
+            TECH STACK &amp; ARCHITECTURE
+          </div>
+          <div id="case-study-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="mb-8">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-ink/70 mb-4">
+            KEY DELIVERABLES &amp; IMPLEMENTATION
+          </div>
+          <div id="case-study-bullets" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="pt-5 border-t border-ink flex flex-wrap items-center justify-between gap-4">
+          <a
+            href="https://github.com/pragathiraj7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-sm border border-ink bg-paper hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+          >
+            GITHUB PROFILE ↗
+          </a>
+          <button
+            id="case-study-next-btn"
+            type="button"
+            class="px-5 py-2 rounded-sm bg-ink text-paper hover:bg-terracotta font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            NEXT PROJECT →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY 3: INTERACTIVE FULL ATS RESUME VIEWER MODAL
+  ========================================================== -->
+  <div
+    id="resume-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pragathi Raj Official ATS Resume"
+    class="fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs hidden flex-col items-center p-3 sm:p-6 overflow-y-auto"
+    onclick="if(event.target === this) closeResumeModal()"
+  >
+    <!-- Top Action Toolbar (Hidden when printing) -->
+    <div
+      id="resume-modal-toolbar"
+      class="max-w-[850px] w-full bg-parchment text-ink border-2 border-ink rounded-sm px-4 sm:px-6 py-3.5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-xl sticky top-0 z-10"
+    >
+      <div class="font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
+        <span>OFFICIAL ATS RESUME — PRAGATHI RAJ</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="px-3.5 py-1.5 rounded-sm bg-ink text-paper hover:bg-terracotta font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          PRINT / SAVE AS PDF
+        </button>
+
+        <a
+          href="./Pragathi_Raj_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-1.5 rounded-sm border border-ink bg-paper text-ink hover:bg-ink hover:text-paper font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+        >
+          OPEN PDF FILE ↗
+        </a>
+
+        <button
+          type="button"
+          onclick="closeResumeModal()"
+          class="px-3.5 py-1.5 rounded-sm border border-ink bg-terracotta text-paper hover:bg-ink font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          CLOSE ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Crisp White Single-Column ATS Resume Document Sheet -->
+    <article
+      id="resume-print-sheet"
+      class="max-w-[850px] w-full bg-white text-black border border-ink shadow-2xl p-6 sm:p-12 font-sans text-[13.5px] leading-normal"
+    >
+      <!-- Header / Contact Information -->
+      <header class="text-center border-b-2 border-black pb-3 mb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide uppercase text-black">
+          PRAGATHI RAJ
+        </h1>
+        <p class="text-xs sm:text-[13px] text-neutral-800 mt-1.5">
+          Kochi, Kerala, India &nbsp;|&nbsp; +91 8590075571 &nbsp;|&nbsp; pragathijacky@gmail.com &nbsp;|&nbsp; linkedin.com/in/pragathiraj &nbsp;|&nbsp; github.com/pragathiraj7
+        </p>
+      </header>
+
+      <!-- Professional Summary -->
+      <section class="mb-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 mb-2 text-black">
+          PROFESSIONAL SUMMARY
+        </h2>
+        <p class="text-neutral-900 leading-relaxed">
+          BCA graduate with hands-on experience in full-stack web development and AI-based systems. Proficient in Python, MERN Stack, and data-driven problem solving. Delivered two end-to-end projects — an e-commerce platform and an IoT smart irrigation system. Eager to apply and grow technical skills in a professional environment.
+        </p>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="mb-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 mb-2 text-black">
+          TECHNICAL SKILLS
+        </h2>
+        <ul class="space-y-1 text-neutral-900">
+          <li><strong class="font-semibold">Languages:</strong> Python, Java, C, JavaScript, SQL</li>
+          <li><strong class="font-semibold">Web Technologies:</strong> HTML, CSS, React.js, Node.js, Express.js, REST APIs</li>
+          <li><strong class="font-semibold">Databases:</strong> MySQL, MongoDB</li>
+          <li><strong class="font-semibold">Concepts:</strong> OOP, DBMS, Full-Stack Development, IoT</li>
+        </ul>
+      </section>
+
+      <!-- Projects -->
+      <section class="mb-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 mb-2.5 text-black">
+          PROJECTS
+        </h2>
+
+        <!-- Project 1 -->
+        <div class="mb-3">
+          <div class="flex items-baseline justify-between font-bold text-black">
+            <span>MaxMart – Full-Stack E-Commerce Web Application</span>
+            <span>2026</span>
+          </div>
+          <div class="text-xs italic text-neutral-700 mb-1">
+            Tech Stack: React.js, Node.js, Express.js, MongoDB, JavaScript, HTML, CSS
+          </div>
+          <ul class="list-disc pl-5 space-y-0.5 text-neutral-900">
+            <li>Built a full-stack e-commerce platform with product browsing, cart management, and order placement.</li>
+            <li>Implemented secure user authentication, product management module, and responsive UI using React.js.</li>
+            <li>Integrated MongoDB for efficient storage and retrieval of customer and product data.</li>
+          </ul>
+        </div>
+
+        <!-- Project 2 -->
+        <div>
+          <div class="flex items-baseline justify-between font-bold text-black">
+            <span>AI-Based Smart Watering System</span>
+            <span>2025</span>
+          </div>
+          <div class="text-xs italic text-neutral-700 mb-1">
+            Tech Stack: Python, IoT Sensors, Soil Moisture Sensors
+          </div>
+          <ul class="list-disc pl-5 space-y-0.5 text-neutral-900">
+            <li>Developed an intelligent irrigation system automating watering via real-time soil moisture monitoring.</li>
+            <li>Applied AI-based logic to sensor data to optimize water usage and reduce wastage.</li>
+            <li>Designed end-to-end system covering data acquisition, processing, and automated control.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="mb-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 mb-2 text-black">
+          EDUCATION
+        </h2>
+        <div class="space-y-2 text-neutral-900">
+          <div>
+            <div class="flex items-baseline justify-between font-bold text-black">
+              <span>Bachelor of Computer Applications (BCA)</span>
+              <span>2023 – 2026</span>
+            </div>
+            <div class="text-xs sm:text-[13px]">
+              <em>Amrita Vishwa Vidyapeetham, Kochi Campus</em> &nbsp;|&nbsp; CGPA: 7.5
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-baseline justify-between font-bold text-black">
+              <span>Higher Secondary Education (Class XII)</span>
+              <span>2021 – 2023</span>
+            </div>
+            <div class="text-xs sm:text-[13px]">
+              <em>Chinmaya Vidyalaya, Vaduthala</em> &nbsp;|&nbsp; Percentage: 88.6%
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-baseline justify-between font-bold text-black">
+              <span>Secondary School Education (Class X)</span>
+              <span>2021</span>
+            </div>
+            <div class="text-xs sm:text-[13px]">
+              <em>Chinmaya Vidyalaya, Vaduthala</em> &nbsp;|&nbsp; Percentage: 93%
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="mb-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 mb-2 text-black">
+          CERTIFICATIONS
+        </h2>
+        <ul class="list-disc pl-5 space-y-0.5 text-neutral-900">
+          <li>AWS Solutions Architecture Job Simulation – Forage (2025)</li>
+          <li>Cloud Computing – Jyesta Corporate Entity (2025)</li>
+          <li>Database and SQL – Infosys Springboard (2024)</li>
+          <li>Introduction to Python – Infosys Springboard (2024)</li>
+          <li>Programming in C – Infosys Springboard (2024)</li>
+        </ul>
+      </section>
+
+      <!-- Interpersonal Skills & Languages -->
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 mb-2 text-black">
+          INTERPERSONAL SKILLS &amp; LANGUAGES
+        </h2>
+        <ul class="space-y-1 text-neutral-900">
+          <li><strong class="font-semibold">Interpersonal Skills:</strong> Team Collaboration, Communication, Active Listening, Fast Learner, Adaptability, Attention to Detail</li>
+          <li><strong class="font-semibold">Languages:</strong> English, Hindi, Konkani, Malayalam</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // 1. Case Study Data
+    const CASE_STUDIES = {
+      'maxmart': {
+        badge: 'EDITION 01 · 2026 · NEW',
+        title: 'MAXMART',
+        subtitle: 'Full-Stack E-Commerce Web Application (2026)',
+        stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'HTML', 'CSS'],
+        bullets: [
+          'Built a full-stack e-commerce platform with product browsing, cart management, and order placement.',
+          'Implemented secure user authentication, product management module, and responsive UI using React.js.',
+          'Integrated MongoDB for efficient storage and retrieval of customer and product data.'
+        ],
+        nextId: 'smart-watering',
+        nextLabel: 'NEXT: AI SMART WATERING →'
+      },
+      'smart-watering': {
+        badge: 'EDITION 02 · 2025 · IOT + AI',
+        title: 'AI SMART WATERING',
+        subtitle: 'AI-Based Smart Irrigation System (2025)',
+        stack: ['Python', 'IoT Sensors', 'Soil Moisture Sensors'],
+        bullets: [
+          'Developed an intelligent irrigation system automating watering via real-time soil moisture monitoring.',
+          'Applied AI-based logic to sensor data to optimize water usage and reduce wastage.',
+          'Designed end-to-end system covering data acquisition, processing, and automated control.'
+        ],
+        nextId: 'maxmart',
+        nextLabel: 'NEXT: MAXMART →'
+      }
+    };
+
+    // 2. Index Drawer Controls
+    const indexDrawer = document.getElementById('index-drawer');
+    function openIndexDrawer() {
+      indexDrawer.classList.remove('hidden');
+      indexDrawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeIndexDrawer() {
+      indexDrawer.classList.add('hidden');
+      indexDrawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 3. Case Study Modal Controls
+    const caseStudyModal = document.getElementById('case-study-modal');
+    function openCaseStudyModal(id) {
+      const data = CASE_STUDIES[id];
+      if (!data) return;
+
+      document.getElementById('case-study-badge').textContent = data.badge;
+      document.getElementById('case-study-title').textContent = data.title;
+      document.getElementById('case-study-subtitle').textContent = data.subtitle;
+
+      document.getElementById('case-study-stack').innerHTML = data.stack
+        .map(
+          (item) =>
+            `<span class="px-3 py-1 rounded-sm bg-ink text-paper font-mono text-xs font-bold">${item}</span>`
+        )
+        .join('');
+
+      document.getElementById('case-study-bullets').innerHTML = data.bullets
+        .map(
+          (text, idx) => `
+          <div class="p-4 border border-ink bg-parchment/70 rounded-sm">
+            <div class="font-display text-2xl text-terracotta mb-1.5">0${idx + 1}.</div>
+            <p class="font-body text-sm sm:text-base leading-relaxed text-ink">${text}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      const nextBtn = document.getElementById('case-study-next-btn');
+      nextBtn.textContent = data.nextLabel;
+      nextBtn.onclick = () => openCaseStudyModal(data.nextId);
+
+      caseStudyModal.classList.remove('hidden');
+      caseStudyModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudyModal() {
+      caseStudyModal.classList.add('hidden');
+      caseStudyModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 4. Resume Viewer Modal Controls
+    const resumeModal = document.getElementById('resume-modal');
+    function openResumeModal() {
+      resumeModal.classList.remove('hidden');
+      resumeModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      resumeModal.classList.add('hidden');
+      resumeModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 5. Technical Arsenal Filter
+    function filterArsenal(category, activeBtn) {
+      document.querySelectorAll('.arsenal-pill').forEach((btn) => {
+        btn.classList.remove('bg-ink', 'text-paper');
+        btn.classList.add('bg-paper', 'text-ink');
+      });
+      activeBtn.classList.remove('bg-paper', 'text-ink');
+      activeBtn.classList.add('bg-ink', 'text-paper');
+
+      document.querySelectorAll('.arsenal-col').forEach((col) => {
+        const cat = col.getAttribute('data-arsenal-cat');
+        if (category === 'all' || cat === category) {
+          col.style.display = 'block';
+        } else {
+          col.style.display = 'none';
+        }
+      });
+    }
+
+    // 6. Email Clipboard Copy + Mailto Trigger
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function triggerEmailAction() {
+      const email = 'pragathijacky@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied pragathijacky@gmail.com to clipboard');
+      } catch (e) {
+        showToast('Email: pragathijacky@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+      window.location.href = 'mailto:' + email;
+    }
+
+    // 7. Escape Key Support for All Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeIndexDrawer();
+        closeCaseStudyModal();
+        closeResumeModal();
+      }
+    });
+  </script>
+</body>
+</html>
